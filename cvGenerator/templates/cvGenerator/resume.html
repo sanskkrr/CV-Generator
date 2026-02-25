@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Resume</title>
+
+   <style>
+    @page {
+        margin: 0;
+    }
+    @page {
+    size: A4;
+    margin: 20mm;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+}
+
+.resume {
+    min-height: 100vh;
+}
+
+    body {
+        font-family: Arial, sans-serif;
+        margin: 40px;
+        background: white;
+    }
+
+    .resume {
+        width: 100%;
+    }
+
+    h1 {
+        text-align: center;
+        margin-bottom: 5px;
+    }
+
+    .contact {
+        text-align: center;
+        font-size: 14px;
+        margin-bottom: 20px;
+    }
+
+    .section {
+        margin-bottom: 20px;
+    }
+
+    .section h2 {
+        border-bottom: 1px solid black;
+        font-size: 18px;
+        padding-bottom: 5px;
+        margin-bottom: 8px;
+    }
+
+    p {
+        margin: 5px 0;
+    }
+</style>
+</head>
+<body>
+
+<div class="resume">
+
+    <div class="header">
+        <h1>{{ user_profile.name }}</h1>
+        <div class="contact">
+            {{ user_profile.email }} | {{ user_profile.phone }}
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Summary</h2>
+        <div class="content">
+            {{ user_profile.summary }}
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Education</h2>
+        <div class="content">
+            <strong>Degree:</strong> {{ user_profile.degree }} <br>
+            <strong>School:</strong> {{ user_profile.school }} <br>
+            <strong>University:</strong> {{ user_profile.university }}
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Experience</h2>
+        <div class="content">
+            {{ user_profile.previous_work }}
+        </div>
+    </div>
+
+    <div class="section">
+        <h2>Skills</h2>
+        <div class="content">
+            {{ user_profile.skills }}
+        </div>
+    </div>
+
+</div>
+
+</body>
+</html>

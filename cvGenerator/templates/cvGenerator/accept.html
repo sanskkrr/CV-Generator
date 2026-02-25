@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+    <title>CV Generator</title>
+
+    <style>
+        body {
+            background: linear-gradient(to right, #151515, #3b3a3c);
+            min-height: 100vh;
+        }
+        .card {
+            border: none;
+            border-radius: 15px;
+        }
+        .card-header {
+            background: #343a40;
+            color: white;
+            font-size: 22px;
+            font-weight: 600;
+            text-align: center;
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+        }
+        .btn-success {
+            width: 100%;
+            font-weight: 600;
+            padding: 10px;
+            border-radius: 8px;
+        }
+        textarea {
+            resize: none;
+        }
+    </style>
+</head>
+<body>
+<div class="d-flex justify-content-center my-4">
+    <a href="{% url 'list' %}" class="btn btn-dark btn-lg">
+        See Profiles List
+    </a>
+</div>
+<div class="container d-flex justify-content-center align-items-center">
+    <div class="col-md-8 mt-5 mb-5">
+        <div class="card shadow-lg">
+            <div class="card-header">
+                Create Your Professional CV
+            </div>
+            <div class="card-body p-4">
+
+                <form method="POST">
+                    {% csrf_token %}
+                    
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Name</label>
+                            <input type="text" class="form-control" name="name" required>
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Email</label>
+                            <input type="email" class="form-control" name="email" required>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group col-md-6">
+                            <label>Phone</label>
+                            <input type="text" class="form-control" name="phone">
+                        </div>
+                        <div class="form-group col-md-6">
+                            <label>Degree</label>
+                            <input type="text" class="form-control" name="degree">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>School</label>
+                        <input type="text" class="form-control" name="school">
+                    </div>
+
+                    <div class="form-group">
+                        <label>University</label>
+                        <input type="text" class="form-control" name="university">
+                    </div>
+
+                    <div class="form-group">
+                        <label>About You</label>
+                        <textarea class="form-control" rows="3" name="summary"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Previous Experience</label>
+                        <textarea class="form-control" rows="3" name="previous_work"></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Skills</label>
+                        <textarea class="form-control" rows="3" name="skills"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-success mt-3">
+                        Generate CV
+                    </button>
+
+                </form>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+</body>
+</html>
